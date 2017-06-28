@@ -24,7 +24,7 @@ We wrote a basic node server that listens on port 8081. We used express to set u
 
 #### Database Creation
 
-You can connect to a local database by putting `mongodb://localhost:27017/demo` in the `url` variable in index.js. This would require you to run mongod on your machine. We opted to created a mongo database on mlab.com so that we can access the same data from different machines, and didn't have to set up a local mongod instance.
+You can connect to a local database by putting `mongodb://localhost:27017/demo` in the `url` variable in index.js. This would require you to run mongod on your machine. We opted to create a mongo database on mlab.com so that we can access the same data from different machines, and didn't have to set up a local mongod instance.
 
 We added some code that just tests the connection to the database we created.
 
