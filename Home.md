@@ -152,7 +152,7 @@ Once the ready state is 4, we know we've received a response, so we call our sho
       });
     }
 
-This function creates a variable called ul that holds a reference to the first DOM element with an id of 'people'. It also creates an empty array, into which we push all of the objects that are inside the response object that we received. Since the objects are now in an array, we can iterate through them using an array method called forEach. You can see all the the available array methods [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). It is good to be familiar with all of these methods. 
+This function creates a variable called ul that holds a reference to the first DOM element with an id of 'people'. It also creates an empty array, into which we push all of the objects that are inside the response object that we received. Since the objects are now in an array, we can iterate through them using an array method called forEach. You can see all the available array methods [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). It is good to be familiar with all of these methods. 
 
 As we iterate through the peopleArr array, we're creating li elements, putting the name from the object in them, and then appending each one to the existing ul element.
 
