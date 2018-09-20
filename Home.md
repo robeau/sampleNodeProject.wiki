@@ -8,7 +8,7 @@ Today we wrote the server, created a mongo database on mlab.com, wrote two REST 
 
 #### The Server
 
-To begin your project, make sure you have node installed on your machine (https://nodejs.org/en/download/). Open a terminal and cd into the directory you want you project to be in.
+To begin your project, make sure you have node installed on your machine (https://nodejs.org/en/download/). Open a terminal and cd into the directory you want your project to be in.
 
 In the terminal run `npm init`. This will generate a package.json file, which all node applications need. You can read more about it here https://docs.npmjs.com/cli/init. 
 
