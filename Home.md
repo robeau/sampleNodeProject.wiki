@@ -8,6 +8,10 @@ Today we wrote the server, created a mongo database on mlab.com, wrote two REST 
 
 #### The Server
 
+To begin your project, make sure you have node installed on your machine (https://nodejs.org/en/download/). Open a terminal and cd into the directory you want you project to be in.
+
+In the terminal run `npm init`. This will generate a package.json file, which all node applications need. You can read more about it here https://docs.npmjs.com/cli/init. 
+
 We wrote a basic node server that listens on port 8081. We used express to set up the base route. To install express for your project, run `npm install express`. See http://expressjs.com/en/starter/installing.html.
 
 When a GET request is sent to the base route, our server responds with `hello world`. Later, we will change it to respond with an array of the items in our collection.
