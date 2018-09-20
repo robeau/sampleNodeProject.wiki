@@ -8,30 +8,42 @@ Today we wrote the server, created a mongo database on mlab.com, wrote two REST 
 
 #### The Server
 
-We wrote a basic node server that listens on port 8081. We used express to set up the base route. When a GET request is sent to the base route, our server responds with `hello world`. Later, we will change it to respond with an array of the items in our collection.
+We wrote a basic node server that listens on port 8081. We used express to set up the base route. To install express for your project, run `npm install express`. See http://expressjs.com/en/starter/installing.html.
 
+When a GET request is sent to the base route, our server responds with `hello world`. Later, we will change it to respond with an array of the items in our collection.
+
+    // Here we're creating a basic express application - see http://expressjs.com/en/api.html#express
     const express = require('express');
     const app = express();
+
+    // Check to see if we've set an environment variable for port, otherwise use 8081
     const port = process.env.PORT || 8081;
 
+    // If we receive a GET request at the base route, send back a message - see http://expressjs.com/en/api.html#app.get.method
     app.get('/', function (req, res) {
       res.send('hello world');
     });
 
+    // listen on the port we specified - see http://expressjs.com/en/api.html#app.listen
     app.listen(port);
 
+    // Just a message to let us know the express application is running
+    // The console here will be the terminal where you run `npm start`, because this is the server code
     console.log('Listening on localhost:', port);
 
 #### Database Creation
 
-You can connect to a local database by putting `mongodb://localhost:27017/demo` in the `url` variable in index.js. This would require you to run mongod on your machine. We opted to create a mongo database on mlab.com so that we can access the same data from different machines, and didn't have to set up a local mongod instance.
+Install mongodb on your project with `npm install mongodb`.
+You can connect to a local database by putting `mongodb://localhost:27017/demo` in the `url` variable in index.js. This would require you to run mongod on your machine. We opted to create a mongo database on https://mlab.com/ so that we can access the same data from different machines, and didn't have to set up a local mongod instance.
 
 We added some code that just tests the connection to the database we created.
 
+    // This creates a variable called MongoClient - see https://www.npmjs.com/package/mongodb#connect-to-mongodb
     const MongoClient = require('mongodb').MongoClient;
     const assert = require('assert');
 
-    const url = 'mongodb://<user>:<password>@<instance>.mlab.com:<port>/demo'; //Replace `user`, `password`, `instance`, and `port` with your mlab database info.
+    //Replace `user`, `password`, `instance`, and `port` with your mlab database info.
+    const url = 'mongodb://<user>:<password>@<instance>.mlab.com:<port>/demo';
 
     MongoClient.connect(url, function(err, db) {
       assert.equal(null, err);
@@ -42,10 +54,11 @@ We added some code that just tests the connection to the database we created.
 
 #### REST API Endpoints
 
-We wrote an `/add` endpoint that will call our `addPerson` function when it receives a POST request with an object in the body. In order to read req.body as a json object, we had to add the body-parser dependency.
+We wrote an `/add` endpoint that will call our `addPerson` function when it receives a POST request with an object in the body. In order to read req.body as a json object, we had to add the body-parser dependency: `npm install body-parser`.
 
     const bodyParser = require('body-parser');
 
+    // Documentation on app.use - http://expressjs.com/en/4x/api.html#app.use
     app.use(bodyParser.json()); // for parsing application/json
     app.use(bodyParser.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
@@ -54,6 +67,8 @@ We wrote an `/add` endpoint that will call our `addPerson` function when it rece
         assert.equal(null, err);
         console.log("Connected correctly to server");
 
+         // Mongo uses 'collection's instead of tables
+         // Documentation for insertOne: https://docs.mongodb.com/manual/reference/method/db.collection.insertOne/
          db.collection('demo').insertOne(person);
 
         db.close();
